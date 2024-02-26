@@ -23,7 +23,7 @@ Welcome to the XDK_Ionic_capacitor wiki!
 npx cap sync
 
 ```
-Note : This command copies the necessary files to the native projects.
+Note : This command copies the necessary files to the native projects.For IOS after inputting the above command, go to your terminal, navigate to the iOS file, then do `pod install` 
 
 3. add the below `div` into your `.html` file where you would like to use payment UI.
 
