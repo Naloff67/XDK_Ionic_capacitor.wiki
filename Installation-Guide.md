@@ -54,7 +54,6 @@ declare var molpay: {
       mp_order_ID: string;
       mp_currency: string;
       mp_country: string;
-
       // Optional String.
       mp_channel: string;
       mp_bill_description: string;
@@ -77,10 +76,10 @@ declare var molpay: {
         'mp_is_escrow': string;
 
 // Optional, for credit card BIN restrictions and campaigns.
-        'mp_bin_lock' : ['414170', '414171'],   
+        'mp_bin_lock' : Array;   
     
         // Optional, for mp_bin_lock alert error.
-        'mp_bin_lock_err_msg': 'Only UOB allowed',
+        'mp_bin_lock_err_msg': string;
         
         // WARNING! FOR TRANSACTION QUERY USE ONLY, DO NOT USE THIS ON PAYMENT PROCESS.
         // Optional, String
@@ -128,7 +127,7 @@ declare var molpay: {
         'mp_card_list_disabled': boolean;
     
         //Optional, String
-        'mp_disabled_channels': string;
+        'mp_disabled_channels': array;
 
 
 
@@ -158,7 +157,15 @@ declare var molpay: {
         'mp_order_ID' : 'orderid123', 
         'mp_currency' : 'MYR',
         'mp_country' : 'MY',  
-        
+     };
+    });
+ ```
+
+
+Below are the optional fields, depending on your business preference you may add to the  `var paymentDetails` object for you to use. 
+
+```
+       
         // Optional String.but required payment values. User input will be required when values not passed.
         'mp_channel' : '', // Use 'multi' for all available channels option. For individual channel seletion, please refer to https://github.com/RazerMS/rms-mobile-xdk-examples/blob/master/channel_list.tsv.
         'mp_bill_description' : '',
@@ -236,11 +243,10 @@ declare var molpay: {
     
         // Optional for channels restriction, this option has less priority than mp_allowed_channels.
         'mp_disabled_channels': ['credit']  
-        };
-    });
 ```
+For more descriptive explanation on each parameter fields, you can view the provided file below : 
 
-
+[XDK parameters reference](https://github.com/Naloff67/Mobile-XDK-RazerMS_Flutter/files/14415257/XDK.parameters.reference.-.Sheet1.pdf)
 
 # Start the Payment UI 
 
